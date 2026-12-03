@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from pathlib import Path
 
 import pygame
 
 from core.cards import Card, Suit
+
+BUNDLED_FONT_PATH = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "MPLUS1p-Regular.ttf"
 
 SCREEN_W = 1280
 SCREEN_H = 800
@@ -145,7 +148,10 @@ class CardUI:
     def __init__(self, width: int = SCREEN_W, height: int = SCREEN_H) -> None:
         self.width = width
         self.height = height
-        self._font_name = _find_jp_font_name()
+        self._bundled_font: str | None = (
+            str(BUNDLED_FONT_PATH) if BUNDLED_FONT_PATH.is_file() else None
+        )
+        self._font_name = None if self._bundled_font else _find_jp_font_name()
         self._fonts: dict[tuple[int, bool], pygame.font.Font] = {}
         self._card_cache: dict[tuple[Card, int, int, bool], pygame.Surface] = {}
         self._back_cache: dict[tuple[int, int], pygame.Surface] = {}
@@ -154,7 +160,12 @@ class CardUI:
     def font(self, size: int, bold: bool = False) -> pygame.font.Font:
         key = (size, bold)
         if key not in self._fonts:
-            if self._font_name:
+            if self._bundled_font:
+                f = pygame.font.Font(self._bundled_font, size)
+                if bold:
+                    f.set_bold(True)
+                self._fonts[key] = f
+            elif self._font_name:
                 self._fonts[key] = pygame.font.SysFont(self._font_name, size, bold=bold)
             else:
                 self._fonts[key] = pygame.font.SysFont(None, size, bold=bold)
