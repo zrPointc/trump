@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import pygame
 
 from core.cards import Card, Suit
@@ -93,24 +95,36 @@ class GameMenuRenderer:
         buttons.clear()
         screen.blit(self.ui_kit.table_bg, (0, 0))
 
-        top_btns = [
-            Button(
-                rect=pygame.Rect(self.width - 266, 24, 104, 36),
-                label="音: OFF" if muted else "音: ON",
-                action="toggle_mute",
-                color=(40, 74, 58),
-                hover_color=(56, 98, 78),
-                font_size=15,
-            ),
-            Button(
-                rect=pygame.Rect(self.width - 152, 24, 122, 36),
-                label="ゲーム終了",
-                action="quit_app",
-                color=(122, 48, 48),
-                hover_color=(158, 62, 62),
-                font_size=15,
-            ),
-        ]
+        if sys.platform == "emscripten":
+            top_btns = [
+                Button(
+                    rect=pygame.Rect(self.width - 140, 24, 110, 36),
+                    label="音: OFF" if muted else "音: ON",
+                    action="toggle_mute",
+                    color=(40, 74, 58),
+                    hover_color=(56, 98, 78),
+                    font_size=15,
+                ),
+            ]
+        else:
+            top_btns = [
+                Button(
+                    rect=pygame.Rect(self.width - 266, 24, 104, 36),
+                    label="音: OFF" if muted else "音: ON",
+                    action="toggle_mute",
+                    color=(40, 74, 58),
+                    hover_color=(56, 98, 78),
+                    font_size=15,
+                ),
+                Button(
+                    rect=pygame.Rect(self.width - 152, 24, 122, 36),
+                    label="ゲーム終了",
+                    action="quit_app",
+                    color=(122, 48, 48),
+                    hover_color=(158, 62, 62),
+                    font_size=15,
+                ),
+            ]
         buttons.extend(top_btns)
         for b in top_btns:
             self.ui_kit.draw_button(screen, b, mouse_pos)

@@ -1,7 +1,8 @@
-"""Entry point for the Trump Game Collection (Daifugo, Solitaire, Blackjack)."""
+"""Entry point for the Trump Game Collection (Desktop & pygbag WebAssembly)."""
 
 from __future__ import annotations
 
+import asyncio
 import sys
 
 import pygame
@@ -58,7 +59,7 @@ class TrumpCollectionApp:
     def quit_app(self) -> None:
         self.running = False
 
-    def run(self) -> None:
+    async def run(self) -> None:
         while self.running:
             dt = min(0.05, self.clock.tick(FPS) / 1000.0)
             self._handle_events()
@@ -71,8 +72,10 @@ class TrumpCollectionApp:
                 self.rules_modal.render(self.screen, mouse_pos)
 
             pygame.display.flip()
+            await asyncio.sleep(0)
 
-        pygame.quit()
+        if sys.platform != "emscripten":
+            pygame.quit()
 
     def _handle_events(self) -> None:
         for event in pygame.event.get():
@@ -107,14 +110,15 @@ class TrumpCollectionApp:
             self.current_scene.handle_event(event)
 
 
-def main() -> None:
+async def main() -> None:
     app = TrumpCollectionApp()
-    app.run()
+    await app.run()
 
 
 if __name__ == "__main__":
     try:
-        main()
+        asyncio.run(main())
     except KeyboardInterrupt:
-        pygame.quit()
-        sys.exit(0)
+        if sys.platform != "emscripten":
+            pygame.quit()
+            sys.exit(0)
