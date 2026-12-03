@@ -235,9 +235,9 @@ class CardUI:
             lbl = jk_font.render("JOKER", True, JOKER_PURPLE)
             surf.blit(lbl, lbl.get_rect(center=(w * 0.5, h * 0.76)))
 
-            corner_f = self.font(max(10, int(w * 0.16)), bold=True)
-            c_lbl = corner_f.render("JK", True, JOKER_PURPLE)
-            surf.blit(c_lbl, (7, 5))
+            corner_f = self.font(max(9, int(w * 0.13)), bold=True)
+            c_lbl = corner_f.render("Joker", True, JOKER_PURPLE)
+            surf.blit(c_lbl, (6, 5))
         else:
             color = INK_RED if card.suit.is_red else INK_BLACK
             rank_font = self.font(max(14, int(w * 0.24)), bold=True)

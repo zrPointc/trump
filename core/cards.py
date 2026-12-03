@@ -54,7 +54,7 @@ RANK_LABELS: dict[int, str] = {
     13: "K",
     14: "A",
     15: "2",
-    16: "JK",
+    16: "Joker",
 }
 
 MIN_NORMAL_RANK = 3

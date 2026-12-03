@@ -205,6 +205,9 @@ class GameMenuRenderer:
         footer = self.ui_kit.font(14).render("どのゲームからでも上部ボタンでいつでもゲーム選択へ戻れます", True, MUTED_TEXT)
         screen.blit(footer, footer.get_rect(center=(self.width // 2, self.height - 46)))
 
+        credit = self.ui_kit.font(11).render("Font: M PLUS 1p (SIL OFL 1.1)", True, (118, 152, 134))
+        screen.blit(credit, (self.width - credit.get_width() - 28, self.height - 32))
+
 
 class MenuScene(Scene):
     rules_tab = "daifugo"

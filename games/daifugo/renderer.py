@@ -263,16 +263,16 @@ class DaifugoRenderer:
 
         pill_x = 128
         if game.is_revolution:
-            rev_rect = pygame.Rect(pill_x, 8, 276, 32)
+            rev_rect = pygame.Rect(pill_x, 8, 306, 32)
             pygame.draw.rect(screen, (175, 36, 52), rev_rect, border_radius=16)
             pygame.draw.rect(screen, (255, 130, 140), rev_rect, width=2, border_radius=16)
-            r_txt = self.ui_kit.font(15, bold=True).render("革命中 (2 < A < ... < 3 < JK)", True, WHITE)
+            r_txt = self.ui_kit.font(15, bold=True).render("革命中 (2 < A < ... < 3 < Joker)", True, WHITE)
             screen.blit(r_txt, r_txt.get_rect(center=rev_rect.center))
-            pill_x += 288
+            pill_x += 318
         else:
-            norm_txt = self.ui_kit.font(14).render("強さ順: 3 < 4 < ... < A < 2 < JK", True, MUTED_TEXT)
+            norm_txt = self.ui_kit.font(14).render("強さ順: 3 < 4 < ... < A < 2 < Joker", True, MUTED_TEXT)
             screen.blit(norm_txt, (pill_x, 14))
-            pill_x += 238
+            pill_x += 268
 
         if game.locked_suits:
             lock_w = 104 + len(game.locked_suits) * 22
